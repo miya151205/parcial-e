@@ -2,37 +2,33 @@ import java.util.Scanner;
 
 public class MuyMal {
     public static void main(String[] args) throws Exception {
-        Scanner o = new Scanner(System.in);
+        Scanner consola = new Scanner(System.in);
 
-        int i = 1;
-        int T = 0;
-        int M = 0;
-        int N = 0;
+        int indiceInicial = 1;
+        int contadorMultiplos3 = 0;
+        int contadorMultiplos5 = 0;
+        int contadorNoEsMultiplo = 0;
 
         System.out.println("Ingrese un número límite:");
-        int L = o.nextInt();
+        int numeroLimite = consola.nextInt();
 
-        while (i <= L) {
-            if (i % 3 == 0) {
-                T = T + i;
-                System.out.println(i + " es múltiplo de 3");
+        while (indiceInicial <= numeroLimite) {
+            if (indiceInicial % 3 == 0) {
+                contadorMultiplos3 ++;
+                System.out.println(indiceInicial + " es múltiplo de 3");
+            } else if (indiceInicial % 5 == 0) {
+                contadorMultiplos5 ++;
+                System.out.println(indiceInicial + " es múltiplo de 5");
+            } else if (indiceInicial % 3 != 0 && indiceInicial % 5 != 0) {
+                contadorNoEsMultiplo ++;
+                System.out.println(indiceInicial + " no es múltiplo de 3 ni 5");
             }
-
-            if (i % 5 == 0) {
-                M = M + i;
-                System.out.println(i + " es múltiplo de 5");
-            }
-
-            if (i % 3 != 0 && i % 5 != 0) {
-                N = N + i;
-                System.out.println(i + " no es múltiplo de 3 ni 5");
-            }
-
-            i = i + 1;
+            indiceInicial ++;
         }
 
-        System.out.println("Suma de múltiplos de 3: " + T);
-        System.out.println("Suma de múltiplos de 5: " + M);
-        System.out.println("Suma del resto: " + N);
+        System.out.println("Suma de múltiplos de 3: " + contadorMultiplos3);
+        System.out.println("Suma de múltiplos de 5: " + contadorMultiplos5);
+        System.out.println("Suma del resto: " + contadorNoEsMultiplo);
+        consola.close();
     }
 }
